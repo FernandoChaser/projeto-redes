@@ -1,0 +1,56 @@
+﻿body {
+  font-family: @font-stack;
+  background: @bg-color;
+  color: @text-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  text-align: center;
+}
+
+.profile-img {
+  .rounded(96px);
+  margin-bottom: 15px;
+  border: 3px solid @profile-border;
+}
+
+// ...existing code...
+
+@github:    #333;
+@instagram: #e4405f;
+@linkedin:  #0077b5;
+@email:     #c71610;
+
+.social-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 0;
+
+  li {
+    margin: 0 10px;
+
+    a img {
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    &:nth-child(1) a img { filter: drop-shadow(0 0 5px @github); }
+    &:nth-child(2) a img { filter: drop-shadow(0 0 5px @instagram); }
+    &:nth-child(3) a img { filter: drop-shadow(0 0 5px @linkedin); }
+    &:nth-child(4) a img { filter: drop-shadow(0 0 5px @email); }
+
+    a img:hover {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 10px lighten(@github, 20%));
+    }
+  }
+}
+//
